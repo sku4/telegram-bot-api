@@ -91,3 +91,25 @@ func TestAddFirstValid(t *testing.T) {
 	assertLen(t, params, 2)
 	assertEq(t, params["value2"], "3")
 }
+
+// TestMediaGroupConfigMessageThreadID verifies the forum-topic id is rendered
+// into the sendMediaGroup params when set, and omitted when zero (symmetrical
+// with BaseChat.params, which AddNonZero keeps out for 0).
+func TestMediaGroupConfigMessageThreadID(t *testing.T) {
+	cfg := MediaGroupConfig{ChatID: -1003756980703, MessageThreadID: 24}
+	params, err := cfg.params()
+	if err != nil {
+		t.Fatalf("params: %v", err)
+	}
+	assertEq(t, params["chat_id"], "-1003756980703")
+	assertEq(t, params["message_thread_id"], "24")
+
+	cfg = MediaGroupConfig{ChatID: 42}
+	params, err = cfg.params()
+	if err != nil {
+		t.Fatalf("params: %v", err)
+	}
+	if _, ok := params["message_thread_id"]; ok {
+		t.Errorf("message_thread_id should be omitted for 0, got %q", params["message_thread_id"])
+	}
+}

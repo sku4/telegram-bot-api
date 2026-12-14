@@ -2230,6 +2230,7 @@ type MediaGroupConfig struct {
 	ChannelUsername string
 
 	Media               []interface{}
+	MessageThreadID     int
 	DisableNotification bool
 	ReplyToMessageID    int
 }
@@ -2242,6 +2243,7 @@ func (config MediaGroupConfig) params() (Params, error) {
 	params := make(Params)
 
 	params.AddFirstValid("chat_id", config.ChatID, config.ChannelUsername)
+	params.AddNonZero("message_thread_id", config.MessageThreadID)
 	params.AddBool("disable_notification", config.DisableNotification)
 	params.AddNonZero("reply_to_message_id", config.ReplyToMessageID)
 
